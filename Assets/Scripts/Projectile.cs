@@ -21,4 +21,14 @@ public class Projectile : MonoBehaviour
         velocity.y = _rb.linearVelocity.y;
         _rb.linearVelocity = velocity;
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Destroy(gameObject);
+        if(other.CompareTag("Animal"))
+        {
+            Destroy(other.gameObject);    
+        }
+        
+    }
 }

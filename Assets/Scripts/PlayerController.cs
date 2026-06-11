@@ -7,9 +7,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _speed = 20;
     [SerializeField] private PlayerInput _playerInput;
 	[SerializeField] private float _moveRange = 10f;
+	[SerializeField] private GameObject _projectile;
+	[SerializeField] private Transform _firePoint;
+	[SerializeField] private float _attackSpeed = 10f;
 
 	private InputAction _moveAction;
 	private Vector2 _moveInput;
+	private InputAction _attackAction;
+
+	private float _attackTimer;
 	private Rigidbody _rb;
 
 
@@ -19,27 +25,50 @@ public class PlayerController : MonoBehaviour
        	if (_playerInput == null) _playerInput = GetComponent<PlayerInput>();
 		_rb = GetComponent<Rigidbody>();
 	   	_moveAction = _playerInput.actions["Move"];
+		_attackAction = _playerInput.actions["Attack"];
     }
 
   	private void OnEnable()
   	{
 		_moveAction.performed += OnMove;
 		_moveAction.canceled += OnMove;
+
+		_attackAction.performed +=OnAttack;
   	}
 
 	private void OnDisable()
 	{
 		_moveAction.performed -= OnMove;
-		_moveAction.canceled -= OnMove;	
+		_moveAction.canceled -= OnMove;
+		_attackAction.performed -= OnAttack;
+
 	}
 	private void OnMove(InputAction.CallbackContext callback)
 	{
 		_moveInput = callback.ReadValue<Vector2>();
+	}	
+
+	private void OnAttack(InputAction.CallbackContext callback)
+	{
+		if(callback.performed && CanAttack())
+		{
+			Instantiate(_projectile, _firePoint.transform.position, _firePoint.transform.rotation);
+			_attackTimer = 0;
+		}
 	}
 
-  	 private void FixedUpdate()
+	private bool CanAttack()
+	{
+		return _attackTimer > 1f/_attackSpeed;
+	}
+
+  	private void FixedUpdate()
     {
-        Vector3 moveDirection = (transform.forward * _moveInput.y + transform.right * _moveInput.x).normalized;
+		_attackTimer += Time.deltaTime;
+
+        Vector3 moveDirection = (transform.forward * _moveInput.y +
+		transform.right * _moveInput.x).normalized;
+		
         _rb.linearVelocity = new Vector3(moveDirection.x * _speed
 		, _rb.linearVelocity.y, 
 		moveDirection.z * _speed);

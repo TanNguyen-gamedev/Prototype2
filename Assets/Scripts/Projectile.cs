@@ -4,6 +4,7 @@ public class Projectile : MonoBehaviour
 {
     [SerializeField] private float _speed;
     [SerializeField] private float _lifeTime = 1f;
+    [SerializeField] private int _damage = 1;
 
     private Rigidbody _rb;
 
@@ -24,11 +25,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Destroy(gameObject);
-        if(other.CompareTag("Animal"))
-        {
-            Destroy(other.gameObject);    
-        }
-        
+        other.GetComponent<Health>().TakeDamage(_damage);
+        Destroy(gameObject);  
     }
 }

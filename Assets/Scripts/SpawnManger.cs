@@ -4,9 +4,11 @@ public class SpawnManger : MonoBehaviour
 {
     [SerializeField] private GameObject[] _animalArray;
 
-    [SerializeField] private Transform _leftSpawn;
+    [SerializeField] private Transform _leftSpawnTop;
+    [SerializeField] private Transform _leftSpawnBottom;
 
-    [SerializeField] private Transform _rightSpawn;
+    [SerializeField] private Transform _rightSpawnTop;
+    [SerializeField] private Transform _rightSpawnBottom;
 
     [SerializeField] private float _spawnInterval;
     [SerializeField] private float _burstSpawnInterval;
@@ -54,11 +56,41 @@ public class SpawnManger : MonoBehaviour
 
     private void Spawn()
     {
-        Vector3 randomPosition = _leftSpawn.position;
-        randomPosition.x = Random.Range(_leftSpawn.position.x, _rightSpawn.position.x);
-        Instantiate(_animalArray[Random.Range(0,_animalArray.Length)]
-        , randomPosition
-        , _leftSpawn.rotation);
+        bool isVertical = Random.Range(0,2) == 1 ? true : false;
+        if(isVertical)
+        {
+            _spawnPosition = _leftSpawnTop.position;
+            _spawnPosition.x = Random.Range(_leftSpawnTop.position.x, _rightSpawnTop.position.x);
+            Instantiate(_animalArray[Random.Range(0,_animalArray.Length)],
+            _spawnPosition,
+            _leftSpawnTop.rotation);
+        }
+        else
+        {
+            _spawnPosition = new Vector3
+            {
+                z = Random.Range(_leftSpawnTop.position.z, _rightSpawnBottom.position.z)
+            };
+            bool isLeft = Random.Range(0,2) == 1 ? true : false;
+            if(isLeft)
+            {
+                Debug.Log("Spawn Left");
+                _spawnPosition.x = _leftSpawnBottom.position.x;
+                Instantiate(_animalArray[Random.Range(0,_animalArray.Length)],
+                _spawnPosition,
+                _leftSpawnBottom.rotation);
+            }
+            else
+            {
+                Debug.Log("Spawn Right");
+                _spawnPosition.x = _rightSpawnBottom.position.x; 
+                Instantiate(_animalArray[Random.Range(0,_animalArray.Length)],
+                _spawnPosition,
+                _rightSpawnBottom.rotation);
+            }
+           
+        }
+
     }
 
 

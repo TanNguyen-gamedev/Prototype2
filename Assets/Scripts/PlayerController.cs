@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] private GameObject _projectile;
 	[SerializeField] private Transform _firePoint;
 	[SerializeField] private float _attackSpeed = 10f;
+	[SerializeField] private IntEventChannelSO _takeDamageChannel;
 
 	private InputAction _moveAction;
 	private Vector2 _moveInput;
@@ -77,5 +78,10 @@ public class PlayerController : MonoBehaviour
 		Vector3 clampedPosition = _rb.position;
 		clampedPosition.x = Mathf.Clamp(clampedPosition.x, -_moveRange, _moveRange);
 		_rb.position = clampedPosition;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+		_takeDamageChannel?.RaiseEvent(1);
     }
 }

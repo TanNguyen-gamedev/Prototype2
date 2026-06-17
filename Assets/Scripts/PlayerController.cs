@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] private Transform _firePoint;
 	[SerializeField] private float _attackSpeed = 10f;
 	[SerializeField] private IntEventChannelSO _takeDamageChannel;
+	[SerializeField] private ObjectPooler _objectPooler;
 
 	private InputAction _moveAction;
 	private Vector2 _moveInput;
@@ -51,9 +52,23 @@ public class PlayerController : MonoBehaviour
 
 	private void OnAttack(InputAction.CallbackContext callback)
 	{
+		
 		if(callback.performed && CanAttack())
 		{
-			Instantiate(_projectile, _firePoint.transform.position, _firePoint.transform.rotation);
+			GameObject projectile = _objectPooler.GetPooledObject();
+			if(projectile == null)
+			{
+				Debug.Log("Pool out of object");
+				Instantiate(_projectile, _firePoint.transform.position, _firePoint.transform.rotation);
+			}
+			else
+			{
+				Debug.Log("Attack");
+				projectile.gameObject.SetActive(true);
+				projectile.transform.position = _firePoint.transform.position;
+				projectile.transform.rotation = _firePoint.transform.rotation;
+			}
+			
 			_attackTimer = 0;
 		}
 	}

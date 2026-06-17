@@ -12,7 +12,6 @@ public class Projectile : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody>();
-        Destroy(gameObject, _lifeTime);
     }
 
     // Update is called once per frame
@@ -26,6 +25,6 @@ public class Projectile : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         other.GetComponent<Health>().TakeDamage(_damage);
-        Destroy(gameObject);  
+        gameObject.SetActive(false);
     }
 }

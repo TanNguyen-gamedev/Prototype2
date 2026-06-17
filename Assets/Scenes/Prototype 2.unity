@@ -318,6 +318,7 @@ GameObject:
   m_Component:
   - component: {fileID: 378032935}
   - component: {fileID: 378032936}
+  - component: {fileID: 378032937}
   m_Layer: 0
   m_Name: Spawn Manager
   m_TagString: Untagged
@@ -363,6 +364,21 @@ MonoBehaviour:
   _spawnInterval: 1
   _burstSpawnInterval: 5
   _numberOfSpawnWhenBurst: 5
+--- !u!114 &378032937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378032934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45c0e1f24e2ce4a5b9bf1f3a7499cd45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
+  pooledObjects: []
+  objectToPool: {fileID: 8619995577130415267, guid: 3f7f2082e87443c46bbc2f70521a8ed9, type: 3}
+  amountToPool: 20
 --- !u!1 &425805626
 GameObject:
   m_ObjectHideFlags: 0
@@ -1326,6 +1342,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 163125783804621833, guid: 3bd8a450fcb589542a7843ea7bda2ee6, type: 3}
+      propertyPath: _objectPooler
+      value: 
+      objectReference: {fileID: 378032937}
     - target: {fileID: 163125783804621833, guid: 3bd8a450fcb589542a7843ea7bda2ee6, type: 3}
       propertyPath: _takeDamageChannel
       value: 

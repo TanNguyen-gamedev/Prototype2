@@ -23,7 +23,7 @@ public class ScoreManager : MonoBehaviour
     {
         if(_scoreAddChannel)
         {
-            _scoreAddChannel.OnEventRaised += OnScoreAdd;
+            _scoreAddChannel.OnEventRaised -= OnScoreAdd;
         }
     }
 

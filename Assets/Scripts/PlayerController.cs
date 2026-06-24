@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
 	private InputAction _moveAction;
 	private Vector2 _moveInput;
 	private InputAction _attackAction;
+	private Animator _animator;
 
 	private float _attackTimer;
 	private Rigidbody _rb;
@@ -26,29 +27,40 @@ public class PlayerController : MonoBehaviour
     {
        	if (_playerInput == null) _playerInput = GetComponent<PlayerInput>();
 		_rb = GetComponent<Rigidbody>();
+		_animator = GetComponent<Animator>();
 	   	_moveAction = _playerInput.actions["Move"];
 		_attackAction = _playerInput.actions["Attack"];
     }
 
   	private void OnEnable()
   	{
-		_moveAction.performed += OnMove;
-		_moveAction.canceled += OnMove;
+		_moveAction.performed += OnMovePerformed;
+		_moveAction.canceled += OnMoveCanceled;
 
 		_attackAction.performed +=OnAttack;
   	}
 
 	private void OnDisable()
 	{
-		_moveAction.performed -= OnMove;
-		_moveAction.canceled -= OnMove;
+		_moveAction.performed -= OnMovePerformed;
+		_moveAction.canceled -= OnMoveCanceled;
 		_attackAction.performed -= OnAttack;
 
 	}
-	private void OnMove(InputAction.CallbackContext callback)
+	private void OnMovePerformed(InputAction.CallbackContext callback)
 	{
 		_moveInput = callback.ReadValue<Vector2>();
-	}	
+		_animator.SetBool("Static_b", false);
+		_animator.SetFloat("Speed_f",0.6f);
+	}
+
+	private void OnMoveCanceled(InputAction.CallbackContext callback)
+	{
+		_moveInput = callback.ReadValue<Vector2>();
+		_animator.SetBool("Static_b", true);
+		_animator.SetFloat("Speed_f",0.2f);
+
+	}
 
 	private void OnAttack(InputAction.CallbackContext callback)
 	{
